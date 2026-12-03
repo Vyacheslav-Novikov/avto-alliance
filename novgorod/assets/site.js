@@ -241,26 +241,27 @@ if (heroCar && typeof heroCar.animate === 'function') {
   ], { duration: travelTime, fill: 'both' });
   departure.pause();
 
-  // The alloy faces are slanted ellipses in the photo. Undo that projection,
-  // rotate the circular face underneath its mask, then project it back.
+  // Fit the full rims from the photo. The feathered edge falls on the rubber,
+  // beyond the original spoke tips. The projected hubs sit off-center.
   const wheelGeometry = [
-    { x: 619, y: 461, radius: 96, flatten: .685, lean: -.029 },
-    { x: 1205, y: 429, radius: 82, flatten: .608, lean: -.022 },
+    { x: 624, y: 463, hubX: 618, hubY: 462, radius: 108, flatten: .693, lean: -.012 },
+    { x: 1212.5, y: 432.5, hubX: 1206.5, hubY: 431, radius: 94, flatten: .59, lean: .003 },
   ];
-  const wheels = wheelGeometry.map(({ x, y, radius, flatten, lean }) => {
+  const wheels = wheelGeometry.map(({ x, y, hubX, hubY, radius, flatten, lean }) => {
     const diameter = 2 * radius;
-    const wheel = document.createElement('div');
-    wheel.className = 'hero-wheel';
-    wheel.style.left = `${x / photoWidth * 100}%`;
-    wheel.style.top = `${y / photoHeight * 100}%`;
-    wheel.style.width = `${diameter / photoWidth * 100}%`;
-    wheel.style.transform = `translate(-50%, -50%) matrix(${flatten}, 0, ${lean}, 1, 0, 0)`;
+    const rim = document.createElement('div');
+    rim.className = 'hero-wheel';
+    rim.style.left = `${x / photoWidth * 100}%`;
+    rim.style.top = `${y / photoHeight * 100}%`;
+    rim.style.width = `${diameter / photoWidth * 100}%`;
+    rim.style.transform = `translate(-50%, -50%) matrix(${flatten}, 0, ${lean}, 1, 0, 0)`;
 
+    const projection = document.createElement('div');
+    projection.className = 'hero-wheel-perspective';
     const spin = document.createElement('div');
     spin.className = 'hero-wheel-spin';
     const plane = document.createElement('div');
     plane.className = 'hero-wheel-plane';
-    plane.style.transform = `matrix(${1 / flatten}, 0, ${-lean / flatten}, 1, 0, 0)`;
     const face = document.createElement('img');
     face.className = 'hero-wheel-photo';
     face.alt = '';
@@ -270,22 +271,33 @@ if (heroCar && typeof heroCar.animate === 'function') {
     face.style.width = `${photoWidth / diameter * 100}%`;
     plane.append(face);
     spin.append(plane);
+    projection.append(spin);
+    rim.append(projection);
+    heroCar.append(rim);
 
-    const shutter = spin.cloneNode(true);
-    shutter.classList.add('hero-wheel-shutter');
-    wheel.append(spin, shutter);
-    heroCar.append(wheel);
-    return { spin, shutter };
+    const verticalOffset = (hubY - y) / radius;
+    const horizontalOffset = (hubX - x - lean * (hubY - y)) / (radius * flatten);
+    const unflatten = `matrix(${1 / flatten}, 0, ${-lean / flatten}, 1, 0, 0)`;
+    return { projection, plane, spin, radius, horizontalOffset, verticalOffset, unflatten };
   });
+
+  // This projective map preserves the rim boundary while moving the center
+  // of rotation to the photographed hub. Negating the offset inverts it.
+  function wheelPerspective(x, y, radius) {
+    const scale = Math.sqrt(1 - x * x - y * y);
+    const weight = 1 / (1 + scale);
+    const xx = scale + x * x * weight;
+    const xy = x * y * weight;
+    const yy = scale + y * y * weight;
+    return `matrix3d(${xx}, ${xy}, 0, ${x / radius}, ${xy}, ${yy}, 0, ${y / radius}, 0, 0, 1, 0, ${x * radius}, ${y * radius}, 0, 1)`;
+  }
 
   let scrollRange;
   let degreesPerTravel;
   let lastAngle;
-  let lastFrameTime;
   let framePending = false;
-  let shutterTimeout;
 
-  function setCarPosition(now) {
+  function setCarPosition() {
     framePending = false;
     const progress = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, window.scrollY) / scrollRange);
     const position = progress * travelTime;
@@ -293,23 +305,10 @@ if (heroCar && typeof heroCar.animate === 'function') {
 
     const angle = -progress * degreesPerTravel;
     if (angle === lastAngle) return;
-    const elapsed = lastFrameTime ? Math.max(8, now - lastFrameTime) : Infinity;
-    const angularChange = angle - (lastAngle ?? angle);
-    // Blend a second exposure at higher speeds so fast spokes do not strobe.
-    const blur = Math.min(32, Math.abs(angularChange) * 10 / elapsed);
-    for (const { spin, shutter } of wheels) {
+    for (const { spin } of wheels) {
       spin.style.transform = `rotate(${angle}deg)`;
-      shutter.style.transform = `rotate(${angle - Math.sign(angularChange) * blur}deg)`;
-      shutter.style.opacity = String(blur / 110);
-    }
-    clearTimeout(shutterTimeout);
-    if (blur) {
-      shutterTimeout = setTimeout(() => {
-        for (const { shutter } of wheels) shutter.style.opacity = '0';
-      }, 60);
     }
     lastAngle = angle;
-    lastFrameTime = now;
   }
 
   function queueCarPosition() {
@@ -321,9 +320,13 @@ if (heroCar && typeof heroCar.animate === 'function') {
 
   function resizeHero() {
     scrollRange = Math.max(245, Math.min(505, window.innerHeight * .61));
-    const renderedTireRadius = tireRadius * heroCar.offsetWidth / photoWidth;
-    degreesPerTravel = (window.innerWidth * travelWidth / renderedTireRadius) * 180 / Math.PI;
-    lastFrameTime = undefined;
+    const photoScale = heroCar.offsetWidth / photoWidth;
+    degreesPerTravel = (window.innerWidth * travelWidth / (tireRadius * photoScale)) * 180 / Math.PI;
+    for (const { projection, plane, radius, horizontalOffset, verticalOffset, unflatten } of wheels) {
+      const renderedRadius = radius * photoScale;
+      projection.style.transform = wheelPerspective(horizontalOffset, verticalOffset, renderedRadius);
+      plane.style.transform = `${wheelPerspective(-horizontalOffset, -verticalOffset, renderedRadius)} ${unflatten}`;
+    }
     queueCarPosition();
   }
 

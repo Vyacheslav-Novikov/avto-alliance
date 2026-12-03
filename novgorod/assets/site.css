@@ -90,10 +90,9 @@ main [id]{scroll-margin-top:22px}
 .hero-scene::after{content:"";z-index:1;background:linear-gradient(90deg,#231417f2 0%,#291719cd 29%,#2a1a1c25 61%,transparent 82%)}
 .hero-drive{position:absolute;right:max(4%,calc((100vw - 1380px)/2));bottom:10%;width:clamp(430px,55vw,1000px);transform-origin:50% 86%}
 .hero-body{position:relative;width:100%;height:auto}
-.hero-wheel{position:absolute;aspect-ratio:1;transform-origin:center;border-radius:50%;overflow:hidden;mask-image:radial-gradient(closest-side,#000 89%,transparent 100%);pointer-events:none}
-.hero-wheel-spin,.hero-wheel-plane{position:absolute;inset:0}
+.hero-wheel{position:absolute;aspect-ratio:1;transform-origin:center;border-radius:50%;overflow:hidden;mask-image:radial-gradient(closest-side,#000 96%,transparent 100%);pointer-events:none}
+.hero-wheel-perspective,.hero-wheel-spin,.hero-wheel-plane{position:absolute;inset:0;transform-origin:center}
 .hero-wheel-photo{position:absolute;max-width:none;height:auto}
-.hero-wheel-shutter{opacity:0}
 @media(prefers-reduced-motion:reduce){.hero-wheel{display:none}}
 .hero-drive::before{content:"";position:absolute;inset:auto 6% 0 3%;height:14%;border-radius:50%;background:#170d0edb;filter:blur(11px)}
 @media(max-width:760px){
