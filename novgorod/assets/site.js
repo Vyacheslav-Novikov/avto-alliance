@@ -228,34 +228,104 @@ mobileMenu.querySelectorAll('a').forEach(link => {
 
 const heroCar = document.querySelector('.hero-drive');
 if (heroCar && typeof heroCar.animate === 'function') {
+  const bodyPhoto = heroCar.querySelector('.hero-body');
+  const photoWidth = Number(bodyPhoto.getAttribute('width'));
+  const photoHeight = Number(bodyPhoto.getAttribute('height'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const travelTime = 1000;
+  const travelWidth = 1.12;
+  const tireRadius = 127;
   const departure = heroCar.animate([
     { transform: 'translate3d(0, 0, 0) scale(1)' },
-    { transform: 'translate3d(-112vw, 16px, 0) scale(1.06)' },
+    { transform: `translate3d(-${travelWidth * 100}vw, 16px, 0) scale(1.06)` },
   ], { duration: travelTime, fill: 'both' });
   departure.pause();
-  let scrollRange;
-  let framePending = false;
 
-  const setCarPosition = () => {
+  // The alloy faces are slanted ellipses in the photo. Undo that projection,
+  // rotate the circular face underneath its mask, then project it back.
+  const wheelGeometry = [
+    { x: 619, y: 461, radius: 96, flatten: .685, lean: -.029 },
+    { x: 1205, y: 429, radius: 82, flatten: .608, lean: -.022 },
+  ];
+  const wheels = wheelGeometry.map(({ x, y, radius, flatten, lean }) => {
+    const diameter = 2 * radius;
+    const wheel = document.createElement('div');
+    wheel.className = 'hero-wheel';
+    wheel.style.left = `${x / photoWidth * 100}%`;
+    wheel.style.top = `${y / photoHeight * 100}%`;
+    wheel.style.width = `${diameter / photoWidth * 100}%`;
+    wheel.style.transform = `translate(-50%, -50%) matrix(${flatten}, 0, ${lean}, 1, 0, 0)`;
+
+    const spin = document.createElement('div');
+    spin.className = 'hero-wheel-spin';
+    const plane = document.createElement('div');
+    plane.className = 'hero-wheel-plane';
+    plane.style.transform = `matrix(${1 / flatten}, 0, ${-lean / flatten}, 1, 0, 0)`;
+    const face = document.createElement('img');
+    face.className = 'hero-wheel-photo';
+    face.alt = '';
+    face.src = bodyPhoto.src;
+    face.style.left = `${(radius - x) / diameter * 100}%`;
+    face.style.top = `${(radius - y) / diameter * 100}%`;
+    face.style.width = `${photoWidth / diameter * 100}%`;
+    plane.append(face);
+    spin.append(plane);
+
+    const shutter = spin.cloneNode(true);
+    shutter.classList.add('hero-wheel-shutter');
+    wheel.append(spin, shutter);
+    heroCar.append(wheel);
+    return { spin, shutter };
+  });
+
+  let scrollRange;
+  let degreesPerTravel;
+  let lastAngle;
+  let lastFrameTime;
+  let framePending = false;
+  let shutterTimeout;
+
+  function setCarPosition(now) {
     framePending = false;
     const progress = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, window.scrollY) / scrollRange);
     const position = progress * travelTime;
     if (departure.currentTime !== position) departure.currentTime = position;
-  };
 
-  const queueCarPosition = () => {
+    const angle = -progress * degreesPerTravel;
+    if (angle === lastAngle) return;
+    const elapsed = lastFrameTime ? Math.max(8, now - lastFrameTime) : Infinity;
+    const angularChange = angle - (lastAngle ?? angle);
+    // Blend a second exposure at higher speeds so fast spokes do not strobe.
+    const blur = Math.min(32, Math.abs(angularChange) * 10 / elapsed);
+    for (const { spin, shutter } of wheels) {
+      spin.style.transform = `rotate(${angle}deg)`;
+      shutter.style.transform = `rotate(${angle - Math.sign(angularChange) * blur}deg)`;
+      shutter.style.opacity = String(blur / 110);
+    }
+    clearTimeout(shutterTimeout);
+    if (blur) {
+      shutterTimeout = setTimeout(() => {
+        for (const { shutter } of wheels) shutter.style.opacity = '0';
+      }, 60);
+    }
+    lastAngle = angle;
+    lastFrameTime = now;
+  }
+
+  function queueCarPosition() {
     if (!framePending) {
       framePending = true;
       requestAnimationFrame(setCarPosition);
     }
-  };
+  }
 
-  const resizeHero = () => {
+  function resizeHero() {
     scrollRange = Math.max(245, Math.min(505, window.innerHeight * .61));
+    const renderedTireRadius = tireRadius * heroCar.offsetWidth / photoWidth;
+    degreesPerTravel = (window.innerWidth * travelWidth / renderedTireRadius) * 180 / Math.PI;
+    lastFrameTime = undefined;
     queueCarPosition();
-  };
+  }
 
   window.addEventListener('scroll', queueCarPosition, { passive: true });
   window.addEventListener('resize', resizeHero, { passive: true });
