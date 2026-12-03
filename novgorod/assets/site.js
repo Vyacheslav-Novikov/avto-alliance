@@ -1,4 +1,4 @@
-import { lots } from './catalog.js';
+import { lots } from './catalog.js?v=2';
 
 const manager = 'https://t.me/Aleks_ABTO';
 const defaultCity = 'Великий Новгород';
@@ -54,6 +54,7 @@ more.querySelector('button').addEventListener('click', () => {
   firstNew?.querySelector('button').focus();
 });
 catalog.querySelector('.catalog-controls').hidden = false;
+catalogStatus.hidden = false;
 renderCatalog();
 
 const dialog = document.querySelector('#lot-dialog');
@@ -141,14 +142,23 @@ dialog.addEventListener('keydown', event => {
 });
 
 const orderForm = document.querySelector('#order-form');
+const steps = [document.querySelector('#order-search'), document.querySelector('#order-contact')];
+const progress = document.querySelector('.order-progress');
+const next = document.querySelector('#order-next');
+const back = document.querySelector('#order-back');
+const preview = document.querySelector('#order-preview');
+const previewText = document.querySelector('#order-preview-text');
+const orderMessage = document.querySelector('#order-message');
 const inputValue = field => orderForm.querySelector(`#order-${field}`).value.trim();
+let orderStep = 0;
+
 function updateDraft() {
   const name = inputValue('name');
   const city = inputValue('city') || defaultCity;
   const buyerCountry = inputValue('country');
   const buyerBudget = inputValue('budget');
   const wishes = inputValue('wish');
-  document.querySelector('#order-message').value = [
+  const draft = [
     'Здравствуйте! Хочу подобрать автомобиль.',
     name && `Имя: ${name}`,
     `Город доставки: ${city}`,
@@ -157,10 +167,43 @@ function updateDraft() {
     wishes && `Пожелания: ${wishes}`,
     sourceLine,
   ].filter(Boolean).join('\n');
+  orderMessage.value = draft;
+  previewText.textContent = draft;
 }
+
+function showOrderStep(index, focusHeading = true) {
+  orderStep = index;
+  steps.forEach((step, i) => {
+    step.hidden = i !== index;
+    if (i === index) {
+      progress.children[i].setAttribute('aria-current', 'step');
+    } else {
+      progress.children[i].removeAttribute('aria-current');
+    }
+  });
+  if (focusHeading) {
+    const heading = steps[index].querySelector('legend');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+
+progress.hidden = false;
+next.hidden = false;
+back.hidden = false;
+preview.hidden = false;
+next.addEventListener('click', () => showOrderStep(1));
+back.addEventListener('click', () => showOrderStep(0));
 orderForm.addEventListener('input', updateDraft);
-orderForm.addEventListener('submit', updateDraft);
+orderForm.addEventListener('submit', event => {
+  if (orderStep === 0) {
+    event.preventDefault();
+    showOrderStep(1);
+  }
+  updateDraft();
+});
 window.addEventListener('pageshow', updateDraft);
+showOrderStep(0, false);
 updateDraft();
 
 const mobileMenu = document.querySelector('.mobile-menu');
