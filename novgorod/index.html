@@ -14,9 +14,9 @@
   <meta property="og:image" content="https://vyacheslav-novikov.github.io/avto-alliance/novgorod/assets/og.jpg">
   <meta property="og:locale" content="ru_RU">
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=3">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Доставка автомобилей из Японии, Кореи и Китая в Великий Новгород", "url": "https://vyacheslav-novikov.github.io/avto-alliance/novgorod/", "description": "«Альянс Авто» подбирает и доставляет автомобили из Японии, Кореи и Китая в Великий Новгород. Примеры автомобилей с фото и заявка на расчёт в Telegram.", "provider": {"@type": "Organization", "name": "Альянс Авто", "telephone": "+79952306244", "sameAs": ["https://t.me/autospetersburg", "https://vk.com/auto_alliance_pro", "https://t.me/OTZOVIK_by_AUTOMOBILI"]}, "areaServed": {"@type": "City", "name": "Великий Новгород"}}</script>
-  <script type="module" src="assets/site.js?v=2"></script>
+  <script type="module" src="assets/site.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#content">К содержанию</a>
@@ -39,15 +39,18 @@
 </header>
 <main id="content">
 
-<section class="wrap hero-wrap" aria-labelledby="hero-title">
-  <div class="hero">
+<section class="hero-wide" aria-labelledby="hero-title">
+  <div class="hero-scene" aria-hidden="true">
+    <img class="hero-backdrop" src="assets/hero-studio.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="hero-drive"><img src="assets/hero-drive.webp" alt="" fetchpriority="high"></div>
+  </div>
+  <div class="wrap hero-wide-inner">
     <div class="hero-copy">
       <p class="hero-place">Подбор и доставка под ключ</p>
       <h1 id="hero-title">Авто из Азии<br>в Великий Новгород</h1>
       <p class="hero-desc">Подберём машину в Японии, Корее или Китае. Проверим перед покупкой, оформим и доставим до города.</p>
       <div class="hero-actions"><a class="button button-red" href="#countries">Выбрать страну</a><a class="text-link" href="#catalog">Смотреть каталог</a></div>
     </div>
-    <div class="hero-visual"><img class="hero-photo" src="assets/hero.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -55,13 +58,13 @@
   <div class="section-head"><h2>Откуда привозим</h2><p>На страницах стран собрали примеры машин и рассказали о проверках перед покупкой.</p></div>
   <div class="direction-list"><a class="direction-card" href="yaponiya/">
       <strong>Япония</strong>
-      <span>Минивэны, гибриды и компактные машины с аукционов.</span>
-      <img src="assets/lots/7510464565-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+      <span>Минивэны, гибриды и компактные городские машины.</span>
+      <img src="assets/lots/7445286365-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
       <span class="direction-link" aria-hidden="true">↗</span>
     </a><a class="direction-card" href="koreya/">
       <strong>Корея</strong>
       <span>Седаны и кроссоверы с проверкой истории.</span>
-      <img src="assets/lots/42392911-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+      <img src="assets/lots/43195952-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
       <span class="direction-link" aria-hidden="true">↗</span>
     </a><a class="direction-card" href="kitay/">
       <strong>Китай</strong>
@@ -73,7 +76,7 @@
 
 <section class="catalog section" id="catalog">
   <div class="wrap">
-    <div class="section-head"><h2>Каталог автомобилей</h2><p>Примеры подбора. Наличие похожих машин и цену с доставкой в Великий Новгород уточнит менеджер.</p></div>
+    <div class="section-head"><h2>Каталог автомобилей</h2><p>Примеры подбора. Наличие и итоговую стоимость с доставкой в Великий Новгород уточнит менеджер.</p></div>
     <div class="catalog-layout">
       <aside class="catalog-controls" aria-label="Параметры каталога" hidden>
         <div class="filters" role="group" aria-label="Страна автомобиля">
@@ -85,34 +88,35 @@
         <label class="budget">Бюджет
           <select id="catalog-budget"><option value="">Любой</option><option value="2000000">До 2 млн ₽</option><option value="2500000">До 2,5 млн ₽</option><option value="3000000">До 3 млн ₽</option></select>
         </label>
+        <p class="budget-note">Фильтр по бюджету учитывает примеры с ценой в рублях.</p>
       </aside>
       <div class="catalog-results">
         <p class="catalog-status" id="catalog-status" role="status" hidden></p>
-        <div class="lot-grid"><article class="lot" data-country="jp" data-price="1750000" data-lot="7508072432">
+        <div class="lot-grid"><article class="lot" data-country="jp" data-price="" data-lot="7559795260">
   <div class="lot-image">
-    <img src="assets/lots/7508072432-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/7559795260-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Япония</p>
-    <h3>Honda Fit</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2019</dd></div><div><dt>Пробег</dt><dd>46 000 км</dd></div><div><dt>Двигатель</dt><dd>1.5 л, гибрид</dd></div></dl>
+    <h3>Toyota Sienta</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2023</dd></div><div><dt>Пробег</dt><dd>54 000 км</dd></div><div><dt>Двигатель</dt><dd>1.5 л, гибрид</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>1 750 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Honda Fit" data-open="7508072432">Фото и детали</button>
+      <p><small>Цена в Японии</small><strong>2 007 000 ¥</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Toyota Sienta" data-open="7559795260">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="kr" data-price="2950000" data-lot="42392911">
+<article class="lot" data-country="kr" data-price="" data-lot="43195952">
   <div class="lot-image">
-    <img src="assets/lots/42392911-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/43195952-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Корея</p>
-    <h3>Kia K5</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>69 737 км</dd></div><div><dt>Двигатель</dt><dd>2 л, бензин</dd></div></dl>
+    <h3>Kia Seltos</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>54 867 км</dd></div><div><dt>Двигатель</dt><dd>1.6 л, бензин, турбо</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 950 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Kia K5" data-open="42392911">Фото и детали</button>
+      <p><small>Цена в Корее</small><strong>17 890 000 ₩</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Kia Seltos" data-open="43195952">Фото и детали</button>
     </div>
   </div>
 </article>
@@ -130,31 +134,31 @@
     </div>
   </div>
 </article>
-<article class="lot" data-country="jp" data-price="2650000" data-lot="7452320145">
+<article class="lot" data-country="jp" data-price="" data-lot="7401712550">
   <div class="lot-image">
-    <img src="assets/lots/7452320145-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/7401712550-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Япония</p>
-    <h3>Honda Stepwgn</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2018</dd></div><div><dt>Пробег</dt><dd>59 000 км</dd></div><div><dt>Двигатель</dt><dd>1.5 л</dd></div></dl>
+    <h3>Nissan Note</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2023</dd></div><div><dt>Пробег</dt><dd>28 000 км</dd></div><div><dt>Двигатель</dt><dd>1.2 л, гибрид</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 650 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Honda Stepwgn" data-open="7452320145">Фото и детали</button>
+      <p><small>Цена в Японии</small><strong>1 348 000 ¥</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Nissan Note" data-open="7401712550">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="kr" data-price="2850000" data-lot="43105564">
+<article class="lot" data-country="kr" data-price="" data-lot="43105198">
   <div class="lot-image">
-    <img src="assets/lots/43105564-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/43105198-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Корея</p>
-    <h3>Chevrolet Trailblazer</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>52 031 км</dd></div><div><dt>Двигатель</dt><dd>1.3 л, турбо</dd></div></dl>
+    <h3>Hyundai Tucson</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>65 358 км</dd></div><div><dt>Двигатель</dt><dd>2.0 л, дизель</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 850 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Chevrolet Trailblazer" data-open="43105564">Фото и детали</button>
+      <p><small>Цена в Корее</small><strong>19 900 000 ₩</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Hyundai Tucson" data-open="43105198">Фото и детали</button>
     </div>
   </div>
 </article>
@@ -172,115 +176,115 @@
     </div>
   </div>
 </article>
-<article class="lot" data-country="jp" data-price="2350000" data-lot="7500366618">
+<article class="lot" data-country="jp" data-price="" data-lot="7445286365">
   <div class="lot-image">
-    <img src="assets/lots/7500366618-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/7445286365-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Япония</p>
-    <h3>Honda Freed</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2019</dd></div><div><dt>Пробег</dt><dd>57 000 км</dd></div><div><dt>Двигатель</dt><dd>1.5 л, гибрид</dd></div></dl>
+    <h3>Honda Vezel</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>31 000 км</dd></div><div><dt>Двигатель</dt><dd>1.5 л, гибрид</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 350 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Honda Freed" data-open="7500366618">Фото и детали</button>
+      <p><small>Цена в Японии</small><strong>2 147 000 ¥</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Honda Vezel" data-open="7445286365">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="jp" data-price="2350000" data-lot="7466705469">
+<article class="lot" data-country="jp" data-price="" data-lot="7485697336">
   <div class="lot-image">
-    <img src="assets/lots/7466705469-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/7485697336-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Япония</p>
-    <h3>Toyota Corolla</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2020</dd></div><div><dt>Пробег</dt><dd>72 000 км</dd></div><div><dt>Двигатель</dt><dd>1.8 л, гибрид</dd></div></dl>
+    <h3>Mazda CX-30</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>20 000 км</dd></div><div><dt>Двигатель</dt><dd>2 л</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 350 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Toyota Corolla" data-open="7466705469">Фото и детали</button>
+      <p><small>Цена в Японии</small><strong>1 943 000 ¥</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Mazda CX-30" data-open="7485697336">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="jp" data-price="2450000" data-lot="7510464565">
+<article class="lot" data-country="jp" data-price="" data-lot="7325437294">
   <div class="lot-image">
-    <img src="assets/lots/7510464565-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/7325437294-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Япония</p>
-    <h3>Suzuki Jimny</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2024</dd></div><div><dt>Пробег</dt><dd>23 000 км</dd></div><div><dt>Двигатель</dt><dd>0.66 л</dd></div></dl>
+    <h3>Daihatsu Taft</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2023</dd></div><div><dt>Пробег</dt><dd>19 000 км</dd></div><div><dt>Двигатель</dt><dd>0.66 л</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 450 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Suzuki Jimny" data-open="7510464565">Фото и детали</button>
+      <p><small>Цена в Японии</small><strong>1 246 000 ¥</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Daihatsu Taft" data-open="7325437294">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="jp" data-price="2350000" data-lot="7445451522">
+<article class="lot" data-country="jp" data-price="" data-lot="7534864234">
   <div class="lot-image">
-    <img src="assets/lots/7445451522-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/7534864234-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Япония</p>
-    <h3>Toyota Raize</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>47 000 км</dd></div><div><dt>Двигатель</dt><dd>1 л</dd></div></dl>
+    <h3>Suzuki Solio</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2020</dd></div><div><dt>Пробег</dt><dd>70 000 км</dd></div><div><dt>Двигатель</dt><dd>1.2 л, гибрид</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 350 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Toyota Raize" data-open="7445451522">Фото и детали</button>
+      <p><small>Цена в Японии</small><strong>1 057 000 ¥</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Suzuki Solio" data-open="7534864234">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="kr" data-price="2150000" data-lot="43170961">
+<article class="lot" data-country="kr" data-price="" data-lot="43258784">
   <div class="lot-image">
-    <img src="assets/lots/43170961-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/43258784-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Корея</p>
-    <h3>Kia K3</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2023</dd></div><div><dt>Пробег</dt><dd>80 111 км</dd></div><div><dt>Двигатель</dt><dd>1.6 л, бензин</dd></div></dl>
+    <h3>Hyundai Kona</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2024</dd></div><div><dt>Пробег</dt><dd>51 578 км</dd></div><div><dt>Двигатель</dt><dd>1.6 л, бензин, турбо</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 150 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Kia K3" data-open="43170961">Фото и детали</button>
+      <p><small>Цена в Корее</small><strong>21 000 000 ₩</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Hyundai Kona" data-open="43258784">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="kr" data-price="2750000" data-lot="42132196">
+<article class="lot" data-country="kr" data-price="" data-lot="43182331">
   <div class="lot-image">
-    <img src="assets/lots/42132196-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/43182331-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Корея</p>
-    <h3>Hyundai Sonata</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>95 868 км</dd></div><div><dt>Двигатель</dt><dd>2 л, бензин</dd></div></dl>
+    <h3>Kia Niro</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>51 557 км</dd></div><div><dt>Двигатель</dt><dd>1.6 л, гибрид</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 750 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Hyundai Sonata" data-open="42132196">Фото и детали</button>
+      <p><small>Цена в Корее</small><strong>23 900 000 ₩</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Kia Niro" data-open="43182331">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="kr" data-price="2350000" data-lot="42220895">
+<article class="lot" data-country="kr" data-price="" data-lot="42896341">
   <div class="lot-image">
-    <img src="assets/lots/42220895-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/42896341-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Корея</p>
-    <h3>Hyundai Avante</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2023</dd></div><div><dt>Пробег</dt><dd>60 672 км</dd></div><div><dt>Двигатель</dt><dd>1.6 л, бензин</dd></div></dl>
+    <h3>Kia Sorento</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>67 791 км</dd></div><div><dt>Двигатель</dt><dd>2.2 л, дизель</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 350 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Hyundai Avante" data-open="42220895">Фото и детали</button>
+      <p><small>Цена в Корее</small><strong>21 500 000 ₩</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Kia Sorento" data-open="42896341">Фото и детали</button>
     </div>
   </div>
 </article>
-<article class="lot" data-country="kr" data-price="2650000" data-lot="41691949">
+<article class="lot" data-country="kr" data-price="" data-lot="43151770">
   <div class="lot-image">
-    <img src="assets/lots/41691949-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
+    <img src="assets/lots/43151770-studio.webp" alt="" width="1080" height="810" loading="lazy" decoding="async">
   </div>
   <div class="lot-content">
     <p class="lot-country">Корея</p>
-    <h3>Kia Sportage</h3>
-    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2019</dd></div><div><dt>Пробег</dt><dd>61 581 км</dd></div><div><dt>Двигатель</dt><dd>2 л, дизель</dd></div></dl>
+    <h3>Kia Morning</h3>
+    <dl class="lot-spec"><div><dt>Год регистрации</dt><dd>2022</dd></div><div><dt>Пробег</dt><dd>31 951 км</dd></div><div><dt>Двигатель</dt><dd>1.0 л, бензин</dd></div></dl>
     <div class="lot-bottom">
-      <p><small>Ориентир по цене</small><strong>2 650 000 ₽</strong></p>
-      <button type="button" class="lot-open" aria-label="Смотреть Kia Sportage" data-open="41691949">Фото и детали</button>
+      <p><small>Цена в Корее</small><strong>11 500 000 ₩</strong></p>
+      <button type="button" class="lot-open" aria-label="Смотреть Kia Morning" data-open="43151770">Фото и детали</button>
     </div>
   </div>
 </article>
@@ -340,7 +344,7 @@
     </div>
   </div>
 </article></div>
-        <div class="empty" id="catalog-empty" hidden><h3>В подборке нет машин на такой бюджет</h3><p>Оставьте запрос, менеджер посмотрит другие варианты.</p><a class="button button-outline" href="#order">Запросить подбор</a></div>
+        <div class="empty" id="catalog-empty" hidden><h3>Нет машин с указанной ценой в этом бюджете</h3><p>Оставьте запрос, менеджер посмотрит другие варианты.</p><a class="button button-outline" href="#order">Запросить подбор</a></div>
         <div class="more-lots" id="more-lots" hidden><button type="button" class="button button-outline">Показать все автомобили</button></div>
         <noscript><p>Характеристики и другие фото можно запросить <a href="https://t.me/Aleks_ABTO">у менеджера в Telegram</a>.</p></noscript>
       </div>
@@ -398,16 +402,16 @@
 </section>
 
 <section class="wrap section reviews" id="reviews">
-  <div class="section-head"><h2>Что уже привезли</h2><a href="https://t.me/OTZOVIK_by_AUTOMOBILI" class="button button-outline" target="_blank" rel="noopener">Все отзывы в Telegram</a></div>
-  <div class="review-grid"><a class="review" href="https://t.me/OTZOVIK_by_AUTOMOBILI/28" target="_blank" rel="noopener">
-      <img src="assets/reviews/carnival.webp" alt="" loading="lazy" decoding="async">
-      <div><p>Корея · Санкт-Петербург</p><h3>Kia Carnival</h3><span>Минивэн для большой семьи</span></div>
-    </a><a class="review" href="https://t.me/OTZOVIK_by_AUTOMOBILI/4" target="_blank" rel="noopener">
-      <img src="assets/reviews/sienta.webp" alt="" loading="lazy" decoding="async">
-      <div><p>Япония · Зеленогорск</p><h3>Toyota Sienta</h3><span>Семейный минивэн с полным приводом</span></div>
-    </a><a class="review" href="https://t.me/OTZOVIK_by_AUTOMOBILI/19" target="_blank" rel="noopener">
-      <img src="assets/reviews/mazda.webp" alt="" loading="lazy" decoding="async">
-      <div><p>Китай · Москва</p><h3>Mazda CX-5</h3><span>Кроссовер в максимальной комплектации</span></div>
+  <div class="section-head"><h2>Отзывы клиентов</h2><a href="https://t.me/OTZOVIK_by_AUTOMOBILI" class="button button-outline" target="_blank" rel="noopener">Все отзывы в Telegram</a></div>
+  <div class="review-grid"><a class="review" href="https://t.me/OTZOVIK_by_AUTOMOBILI/15" target="_blank" rel="noopener">
+      <img src="assets/reviews/story-15.webp" alt="" loading="lazy" decoding="async">
+      <div><p>Доставка из Китая · Санкт-Петербург</p><h3>Volkswagen Golf</h3><span>Покупка и доставка автомобиля из Китая</span></div>
+    </a><a class="review" href="https://t.me/OTZOVIK_by_AUTOMOBILI/3" target="_blank" rel="noopener">
+      <img src="assets/reviews/story-3.webp" alt="" loading="lazy" decoding="async">
+      <div><p>Продажа · Санкт-Петербург</p><h3>Land Rover Discovery 4</h3><span>Оценка автомобиля и помощь с продажей</span></div>
+    </a><a class="review" href="https://t.me/OTZOVIK_by_AUTOMOBILI/10" target="_blank" rel="noopener">
+      <img src="assets/reviews/story-10.webp" alt="" loading="lazy" decoding="async">
+      <div><p>Продажа · Санкт-Петербург</p><h3>Volkswagen Taos</h3><span>Подготовка машины и поиск покупателя</span></div>
     </a></div>
 </section>
 
@@ -425,7 +429,7 @@
       <div><h2>Направления</h2><nav aria-label="Страны в подвале"><a href="yaponiya/">Япония</a><a href="koreya/">Корея</a><a href="kitay/">Китай</a></nav></div>
       <div><h2>Контакты</h2><a href="tel:+79952306244">+7 995 230-62-44</a><a href="https://t.me/Aleks_ABTO" class="" target="_blank" rel="noopener">Менеджер в Telegram</a><a href="https://t.me/autospetersburg" class="" target="_blank" rel="noopener">Канал с автомобилями</a><a href="https://vk.com/auto_alliance_pro" class="" target="_blank" rel="noopener">Группа ВКонтакте</a><a href="https://t.me/OTZOVIK_by_AUTOMOBILI" class="" target="_blank" rel="noopener">Отзывы в Telegram</a></div>
     </div>
-    <p class="footer-note">Цены в каталоге справочные. Стоимость автомобиля и доставки уточняйте у менеджера.</p>
+    <p class="footer-note">Цены в каталоге справочные. За расчётом полной стоимости с доставкой обратитесь к менеджеру.</p>
   </div>
 </footer>
 <dialog class="lot-dialog" id="lot-dialog" aria-labelledby="lot-title">
@@ -445,7 +449,8 @@
       <h2 id="lot-title"></h2>
       <p id="lot-version"></p>
       <dl id="lot-specs"></dl>
-      <p class="dialog-price" id="lot-price"></p><p class="dialog-fine">Архивный ориентир. Запросите актуальный расчёт с доставкой в Великий Новгород.</p>
+      <p class="dialog-price" id="lot-price"></p><p class="dialog-fine" id="lot-price-note"></p>
+      <a class="dialog-source" id="lot-source" target="_blank" rel="noopener" hidden></a>
       <a href="https://t.me/Aleks_ABTO" class="button button-red dialog-cta" target="_blank" rel="noopener">Запросить расчёт в Telegram</a>
     </div>
   </div>

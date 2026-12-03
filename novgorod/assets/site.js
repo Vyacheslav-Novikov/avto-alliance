@@ -1,4 +1,4 @@
-import { lots } from './catalog.js?v=2';
+import { lots } from './catalog.js?v=3';
 
 const manager = 'https://t.me/Aleks_ABTO';
 const defaultCity = 'Великий Новгород';
@@ -7,6 +7,7 @@ const countryNames = { jp: 'Япония', kr: 'Корея', cn: 'Китай' };
 const lotIndex = new Map(lots.map(lot => [String(lot.id), lot]));
 const number = new Intl.NumberFormat('ru-RU');
 const money = value => `${number.format(value)} ₽`;
+const originCurrencies = { JPY: '¥', KRW: '₩' };
 const photoUrl = file => new URL(`lots/${file}`, import.meta.url).href;
 const telegramUrl = text => `${manager}?text=${encodeURIComponent(text)}`;
 const countryPage = document.documentElement.dataset.country;
@@ -20,11 +21,14 @@ const empty = document.querySelector('#catalog-empty');
 let country = 'all';
 let showAll = false;
 
+function matchesCatalog(card) {
+  const matchesCountry = country === 'all' || country === card.dataset.country;
+  const matchesBudget = !budget.value || (card.dataset.price !== '' && Number(card.dataset.price) <= Number(budget.value));
+  return matchesCountry && matchesBudget;
+}
+
 function renderCatalog() {
-  const cap = Number(budget.value || Infinity);
-  const matches = cards.filter(card =>
-    (country === 'all' || country === card.dataset.country) && Number(card.dataset.price) <= cap
-  );
+  const matches = cards.filter(matchesCatalog);
   const limit = countryPage || showAll ? matches.length : 6;
   const visible = new Set(matches.slice(0, limit));
 
@@ -47,8 +51,7 @@ budget.addEventListener('change', () => {
   renderCatalog();
 });
 more.querySelector('button').addEventListener('click', () => {
-  const firstNew = cards.find(card => card.hidden && Number(card.dataset.price) <= Number(budget.value || Infinity)
-    && (country === 'all' || country === card.dataset.country));
+  const firstNew = cards.find(card => card.hidden && matchesCatalog(card));
   showAll = true;
   renderCatalog();
   firstNew?.querySelector('button').focus();
@@ -94,7 +97,19 @@ function openLot(lot) {
   document.querySelector('#lot-country').textContent = lotCountry;
   document.querySelector('#lot-title').textContent = lot.t;
   document.querySelector('#lot-version').textContent = lot.more || '';
-  document.querySelector('#lot-price').textContent = money(lot.p);
+  const listedPrice = originCurrencies[lot.sourceCurrency];
+  document.querySelector('#lot-price').textContent = listedPrice
+    ? `${number.format(lot.sourcePrice)} ${listedPrice}`
+    : money(lot.p);
+  document.querySelector('#lot-price-note').textContent = listedPrice
+    ? 'Цена в объявлении. Сумму с доставкой в Великий Новгород рассчитает менеджер.'
+    : 'Архивный ориентир. Запросите актуальный расчёт с доставкой в Великий Новгород.';
+  const source = document.querySelector('#lot-source');
+  source.hidden = !lot.source;
+  if (lot.source) {
+    source.href = lot.source;
+    source.textContent = `Объявление на ${lot.sourceSite}`;
+  }
   document.querySelector('.dialog-cta').href = telegramUrl(
     `Здравствуйте! Хочу узнать актуальную стоимость ${lot.t} (пример №${lot.id}) или похожего автомобиля.\nСтрана: ${lotCountry}.\nГород доставки: ${defaultCity}.\n${sourceLine}`
   );
@@ -210,3 +225,41 @@ const mobileMenu = document.querySelector('.mobile-menu');
 mobileMenu.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => { mobileMenu.open = false; });
 });
+
+const heroCar = document.querySelector('.hero-drive');
+if (heroCar && typeof heroCar.animate === 'function') {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const travelTime = 1000;
+  const departure = heroCar.animate([
+    { transform: 'translate3d(0, 0, 0) scale(1)' },
+    { transform: 'translate3d(-112vw, 16px, 0) scale(1.06)' },
+  ], { duration: travelTime, fill: 'both' });
+  departure.pause();
+  let scrollRange;
+  let framePending = false;
+
+  const setCarPosition = () => {
+    framePending = false;
+    const progress = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, window.scrollY) / scrollRange);
+    const position = progress * travelTime;
+    if (departure.currentTime !== position) departure.currentTime = position;
+  };
+
+  const queueCarPosition = () => {
+    if (!framePending) {
+      framePending = true;
+      requestAnimationFrame(setCarPosition);
+    }
+  };
+
+  const resizeHero = () => {
+    scrollRange = Math.max(245, Math.min(505, window.innerHeight * .61));
+    queueCarPosition();
+  };
+
+  window.addEventListener('scroll', queueCarPosition, { passive: true });
+  window.addEventListener('resize', resizeHero, { passive: true });
+  window.addEventListener('pageshow', resizeHero);
+  reducedMotion.addEventListener?.('change', queueCarPosition);
+  resizeHero();
+}
